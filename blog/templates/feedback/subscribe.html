@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="email" name="e-mail">
+  <button type="submit">Subscribe</button>
+</form>
+
+<!-- Sign up with HTMX. -->
+<form hx-post="{{ url_for('feedback.subscribe') }}" hx-params="not email">
+  <input type="email" name="email">
+  <input type="text" name="name">
+  <button>Subscribe</button>
+</form>
+<form hx-post="{{ url_for('feedback.subscribe') }}" hx-params="email">
+  <input type="email" name="email">
+  <input type="text" name="name">
+  <button>Subscribe</button>
+</form>
+{% endblock %}

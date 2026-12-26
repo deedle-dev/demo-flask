@@ -1,0 +1,23 @@
+{% extends "bsae.html" %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+<a href="{{ url_for('posts.post_detial', post_id=post.id) }}">Back to the post</a>
+<a href="{{ post.links[0] }}">The first link</a>
+
+<form method="post" action="{{ url_for('posts.delete', post_id=post.id) }}">
+  <input name="title" value={{ post.title }}>
+  <button onclick="confirmDelete('{{ post.title }}')">Delete</button>
+</form>
+
+<div class="body">{{ post.body|safe }}</div>
+{% autoescape false %}
+  <div class="summary">{{ post.title }}</div>
+{% endautoescape %}
+
+<script>
+  var author = {{ post.author.name }};
+  var title = "{{ post.title }}";
+  document.getElementById("note").innerHTML = {{ post.body|tojson }};
+</script>
+{% endblock %}

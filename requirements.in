@@ -1,0 +1,10 @@
+flask
+werkzeug
+flask-sqlalchemy
+sqlalchemy
+flask-login
+flask-wtf
+wtforms
+flask-dance
+markupsafe
+requests

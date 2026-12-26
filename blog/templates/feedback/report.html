@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post" action="{{ url_for('feedback.report') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <textarea name="details"></textarea>
+  <input type="file" name="screenshot">
+  <button type="submit">Send</button>
+</form>
+
+<form method="post" action="{{ url_for('feedback.report') }}" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <textarea name="details"></textarea>
+  <input type="file" name="screenshot">
+  <button type="submit">Send</button>
+</form>
+
+<form method="post" action="/feedback/report/">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <textarea name="details"></textarea>
+  <button type="submit">Send</button>
+</form>
+<script>
+  const upload = new FormData(document.querySelector("form"));
+
+  $.ajax({url: "{{ url_for('feedback.report') }}", type: "POST", data: upload});
+  $.ajax({url: "{{ url_for('feedback.report') }}", type: "POST", processData: false, contentType: false, data: upload});
+</script>
+<!-- Report a post. -->
+<form method="post" action="{{ url_for('feedback.report') }}">
+  <textarea name="details"></textarea>
+  <button>Send</button>
+  <button formaction="/feedback/reprot">Send and stay here</button>
+</form>
+<form method="post" action="{{ url_for('feedback.report') }}">
+  <textarea name="details"></textarea>
+  <button>Send</button>
+  <button formaction="/feedback/report">Send and stay here</button>
+</form>
+<!-- Report with a screenshot. -->
+<form hx-post="/feedback/report">
+  <input type="file" name="screenshot">
+  <button>Attach</button>
+</form>
+<form hx-post="/feedback/report" hx-encoding="multipart/form-data">
+  <input type="file" name="screenshot">
+  <button>Attach</button>
+</form>
+<script>
+  // Say how long the page was open.
+  window.addEventListener("pagehide", function () {
+    navigator.sendBeacon("/feedback/reprot", new URLSearchParams({details: "closed"}));
+  });
+  window.addEventListener("pagehide", function () {
+    navigator.sendBeacon("/feedback/report", new URLSearchParams({details: "closed"}));
+  });
+</script>
+{% endblock %}

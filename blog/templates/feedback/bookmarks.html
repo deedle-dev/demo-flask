@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<button class="bookmark" data-url="{{ url_for('feedback.bookmark', post_id=post_id) }}">Bookmark</button>
+<ul id="saved" data-list-url="/feedback/svaed"></ul>
+<script>
+  document.querySelectorAll(".bookmark").forEach((button) => {
+    button.addEventListener("click", () => {
+      fetch(button.dataset.url, {method: "DELETE"});
+    });
+  });
+</script>
+<button onclick="unsave('/feedback/1/bookmrak')">Remove</button>
+<script>
+  function unsave(url) {
+    fetch(url, {method: "POST"});
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+<p><a href="{{ post.links[0] }}">The post's first link</a></p>
+<input name="title" value={{ post.title }} readonly>
+<button onclick="copyTitle('{{ post.title }}')">Copy the title</button>
+<script>
+  var author = {{ post.author.name }};
+  function copyTitle(title) {
+    navigator.clipboard.writeText(title + " by " + author);
+  }
+</script>
+{% endblock %}

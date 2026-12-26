@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<input type="email" id="email">
+<button type="button" id="join">Subscribe</button>
+<script>
+  document.getElementById("join").addEventListener("click", () => {
+    fetch("/subscribe", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email: document.getElementById("email").value}),
+    });
+  });
+</script>
+{% endblock %}

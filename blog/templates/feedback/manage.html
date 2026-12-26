@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+
+{% block content %}
+<button hx-delete="{{ url_for('feedback.report') }}">Clear the report</button>
+<button hx-post="{{ url_for('feedback.report') }}">Send the report again</button>
+{% endblock %}

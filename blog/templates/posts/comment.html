@@ -1,0 +1,6 @@
+<form method="post">
+  {{ form.hidden_tag() }}
+  {{ form.name.label }} {{ form.name() }}
+  {{ form.bdy.label }} {{ form.bdy(rows=4) }}
+  <button type="submit">Comment</button>
+</form>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label><input type="checkbox" name="newsletter" value="y"> The weekly letter</label>
+  <label><input type="checkbox" name="topics" value="python"> Python</label>
+  <label><input type="checkbox" name="topics" value="flask"> Flask</label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

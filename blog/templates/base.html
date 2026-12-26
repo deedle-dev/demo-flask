@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+  <title>{% block title %}Demo blog{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/sytle.css') }}">
+  <script src="http://cdn.example.com/charts/2.1.0/charts.js"></script>
+  <script src="https://cdn.example.com/widgets/1.4.2/widgets.js"></script>
+</head>
+<body>
+  {% block content %}{% endblock %}
+  <footer><span id="status">Checking the site...</span></footer>
+  <script>
+    fetch("/status/summary")
+      .then(function (response) { return response.json(); })
+      .then(function (status) { document.getElementById("status").textContent = status.text; });
+  </script>
+</body>
+</html>
