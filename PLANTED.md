@@ -72,6 +72,8 @@ A row with the code `none` looks like a mistake and isn't one.
 | `blog/stats.py` | `import_template` hands `send_file()` bytes its `with` closes before the answer is sent (`csv_template` hands them over open) | QRY316 |
 | `blog/contact.py` | `quick_note` adds a note to a session it never commits or closes, so the note is lost (`staff_note` opens it in a `with`) | QRY041 |
 | `blog/vault.py` | `leave` sends the visitor to `url_for("public_posts")`, and the route is `posts.public_posts`, so it fails (`exit_vault` names it) | STR022 |
+| `blog/templates/posts/storefront.html` | Shows each post's author, which SQLAlchemy loads when it is first read, so the page runs one more query for each author. The query in `blog/storefront.py` looks right by itself (`shop_window` loads the author with the posts) | QRY001 |
+| `blog/templates/posts/storefront.html` | Counts each post's comments the same way, one more query for each post | QRY003 |
 
 A scan reports more than these. The forms have no CSRF protection,
 there is no dependency file and no tests, and those are findings

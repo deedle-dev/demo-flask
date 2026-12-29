@@ -61,4 +61,7 @@ def create_app():
     from blog.firstrun import bp as firstrun_bp
 
     app.register_blueprint(firstrun_bp)
+    from blog.storefront import bp as storefront_bp
+
+    app.register_blueprint(storefront_bp)
     return app
