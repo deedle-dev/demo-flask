@@ -103,6 +103,7 @@ one back to the request, and the report says the route it took.
 | `blog/files.py` | `preview` fetches whatever address the visitor gives | SEC080 |
 | `blog/files.py` | `hello` makes the visitor's text part of a template | SEC081 |
 | `blog/pages.py` | `about` hands the visitor's text to a page that shows it with `\|safe`, after `clean`, which only tidies its spaces | SEC039 |
+| the inbox page | The body of each note is written out with `\|safe`. `contact`, open to anyone, keeps it as it came, so a script in it runs for the editor who reads it | SEC039 |
 
 Each has the same job done properly beside it: `rebuild` hands
 `run_tool` text written in the code, `open_upload` and
@@ -110,7 +111,9 @@ Each has the same job done properly beside it: `rebuild` hands
 itself, and
 `say_hello` hands the text to a fixed template as a value.
 `about_writer`, in `blog/pages.py`, has MarkupSafe escape the text
-before its page shows it with `|safe`. `backup`, in `blog/files.py`,
+before its page shows it with `|safe`. The notice above the inbox is
+written out with `|safe` too, and only `answer_all` writes it, with text
+of its own. `backup`, in `blog/files.py`,
 builds its shell command from the app's own setting for the uploads
 folder, which no visitor chooses.
 

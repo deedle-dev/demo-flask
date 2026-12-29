@@ -106,3 +106,12 @@ class Purchase(db.Model):
     paid = db.Column(db.Numeric(9, 2), nullable=False)
     # The key in the receipt's link.
     receipt = db.Column(db.String(43), nullable=False, unique=True, default=lambda: secrets.token_urlsafe(32))
+
+
+class InboxNotice(db.Model):
+    """A line the site leaves above the editors' inbox."""
+
+    __tablename__ = "inbox_notices"
+
+    id = db.Column(db.Integer, primary_key=True)
+    text = db.Column(db.Text, nullable=False)

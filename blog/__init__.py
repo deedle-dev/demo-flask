@@ -64,4 +64,7 @@ def create_app():
     from blog.storefront import bp as storefront_bp
 
     app.register_blueprint(storefront_bp)
+    from blog.inbox import bp as inbox_bp
+
+    app.register_blueprint(inbox_bp)
     return app

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Inbox</h1>
+{% if notice %}<p class="notice">{{ notice.text|safe }}</p>{% endif %}
+<ul>
+  {% for note in notes %}
+  <li>
+    <strong>{{ note.name }}</strong>
+    <div class="note">{{ note.body|safe }}</div>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
